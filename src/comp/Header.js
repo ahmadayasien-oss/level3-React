@@ -1,11 +1,12 @@
 import React from 'react';
-import { Link, NavLink } from "react-router-dom";
+
 import './Header.css'
 import {useContext } from "react";
 import DataContext from "../context/DataContext";
 import { useAuthState } from 'react-firebase-hooks/auth';
 import { auth } from '../firebase/config';
 import {  signOut } from "firebase/auth";
+import { Link, NavLink } from 'react-router-dom';
 
 const Header = () => {
   const [user] = useAuthState(auth);
