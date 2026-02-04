@@ -1,0 +1,78 @@
+/* ---------Option  filtered Data ---------*/
+.home .parent-of-btns{
+        /* border: 2px solid red; */
+
+}
+.home .parent-of-btns button{
+        background-color: #3467c2;
+        font-size: 16px;
+        border: none;
+        border-radius: 3px;
+        margin-right: 15px;
+        padding: 6px 10px;
+
+}
+.home .parent-of-btns select{
+        background-color: #666;
+        
+        padding: 6px 10px;
+        border-radius: 3px;
+        
+}
+
+
+
+
+        /* Show all task */
+.home .all-task{
+  /* border: 2px red solid; */
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.home .all-task .one-task{
+        width: 300px;
+        height: 180px;
+         border: 2px antiquewhite solid;
+         margin: 40px 20px;
+         transition: 0.2s;
+ 
+}
+.home .all-task .one-task:hover{
+       
+         border-left: 8px solid antiquewhite;
+        
+ 
+}
+.home .all-task .one-task h2{
+        font-size: 25px;
+        margin-top: 15px;
+        margin-bottom: 15px;
+}
+.home .all-task .one-task li{
+        list-style-position: inside;
+        list-style-type: circle;
+        font-size: 15px;
+        line-height: 30px;
+        /* wrong */
+        text-align: start;
+        margin: 0px 10px;
+}
+.home .all-task .one-task .time{
+        font-size: 10px;
+        text-align: right;
+        margin-right: 10px;
+}
+
+
+        /* add new task */
+        .home .add-task-btn button{
+                background-color: teal;
+                font-size: 16px;
+                padding: 8px 12px;
+                border: none;
+                border-radius: 5px;
+        }
+        .home .add-task-btn button fa-plus{
+                font-size: 13px;
+
+        }

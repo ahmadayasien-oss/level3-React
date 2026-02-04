@@ -1,13 +1,13 @@
 import React from "react";
-import Header from "../comp/Header";
-import Footer from "../comp/Footer";
+import Header from "../../comp/Header";
+import Footer from "../../comp/Footer";
 
 import { useAuthState } from "react-firebase-hooks/auth";
-import { auth } from "../firebase/config";
+import { auth } from "../../firebase/config";
 import { Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import { sendEmailVerification } from "firebase/auth";
-
+import './home.css';
 const Home = () => {
   const [user, loading, error] = useAuthState(auth);
   console.log(user);
@@ -43,9 +43,53 @@ const Home = () => {
             <title>Home page</title>
           </Helmet>
           <Header />
-          <main>
-         <p>  welcome :{user.displayName}  <span>🧡</span></p> 
+          <main className="home">
+        {/* Option  filtered Data */}
+        <section className="parent-of-btns mtt flex">
+          <button>Oldest First</button>
+          <button>Newst First</button>
+           <select id="browser">
+            <option value="aa">all tasks</option>
+            <option value="bb">completed</option>
+            <option value="cc">not completed</option>
+           </select>
+        </section>
+        {/* Show all task */}
+        <section className="all-task flex mtt">
+          <article className="one-task">
+            <h2>New task</h2>
+            <ul>
+              <li>Sup task</li>
+              <li>Sup task</li>
+
+            </ul>
+            <p className="time">A day ago</p>
+          </article>
+            <article className="one-task">
+            <h2>New task</h2>
+            <ul>
+              <li>Sup task</li>
+              <li>Sup task</li>
+
+            </ul>
+            <p className="time">A day ago</p>
+          </article>
            
+            
+            <article dir="auto" className="one-task">
+            <h2>تاسك جديد</h2>
+            <ul>
+              <li>تاسك 1</li>
+              <li>تاسك 2</li>
+
+            </ul>
+            <p className="time">A day ago</p>
+          </article>
+        </section>
+        {/* add new task */}
+        <section className="mt add-task-btn">
+          <button>Add New task <i className="fas fa-plus"></i></button>
+        </section>
           </main>
           <Footer />
         </div>
