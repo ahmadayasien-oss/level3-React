@@ -5,8 +5,9 @@ Routes,Route,
 
 import Home from './pages/home/home'
 import About from "./pages/About"
+import EditTask from "./pages/edit-task/Edit-task.jsx"
 import Signup from "./pages/Signup";
-import Signin from "./pages/Signin";
+import Signin from "./pages/sign-in/Signin";
 import Profile from "./pages/Profile"
 import Error404 from "./pages/error404"
 import {useContext } from "react";
@@ -25,6 +26,7 @@ function App() {
 <Route  path = "/" element ={<Home/>} />
 <Route  path = "/Signup" element ={<Signup/>} />
 <Route  path = "/Signin" element ={<Signin/>} />
+<Route path="/edit-task" element={<EditTask/>} />
 <Route  path = "/About" element ={<About/>} />
 <Route  path = "/profile" element ={<Profile/>} />
 <Route  path = "*" element ={<Error404/>} />

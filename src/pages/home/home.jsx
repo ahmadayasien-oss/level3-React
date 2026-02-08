@@ -56,7 +56,7 @@ const Home = () => {
         </section>
         {/* Show all task */}
         <section className="all-task flex mtt">
-          <article className="one-task">
+          {/* <article className="one-task">
             <h2>New task</h2>
             <ul>
               <li>Sup task</li>
@@ -64,8 +64,9 @@ const Home = () => {
 
             </ul>
             <p className="time">A day ago</p>
-          </article>
+          </article> */}
             <article className="one-task">
+          <Link to="/edit-task">
             <h2>New task</h2>
             <ul>
               <li>Sup task</li>
@@ -73,10 +74,12 @@ const Home = () => {
 
             </ul>
             <p className="time">A day ago</p>
+          </Link>
           </article>
+          
            
             
-            <article dir="auto" className="one-task">
+            {/* <article dir="auto" className="one-task">
             <h2>تاسك جديد</h2>
             <ul>
               <li>تاسك 1</li>
@@ -84,7 +87,7 @@ const Home = () => {
 
             </ul>
             <p className="time">A day ago</p>
-          </article>
+          </article> */}
         </section>
         {/* add new task */}
         <section className="mt add-task-btn">

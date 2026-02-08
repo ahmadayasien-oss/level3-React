@@ -1,7 +1,7 @@
 import { useState } from "react";
 import React from "react";
-import Header from "../comp/Header";
-import Footer from "../comp/Footer";
+import Header from "../../comp/Header";
+import Footer from "../../comp/Footer";
 import { Link } from "react-router";
 import { Helmet } from "react-helmet-async";
 import {
@@ -9,7 +9,7 @@ import {
   signInWithEmailAndPassword,
   sendPasswordResetEmail,
 } from "firebase/auth";
-import { auth } from "../firebase/config";
+import { auth } from "../../firebase/config";
 import { useNavigate } from "react-router";
 
 import "./signin.css";
@@ -20,9 +20,10 @@ const Signin = () => {
   const [hasError, sethasError] = useState(false);
   const [firebaseError, setfirebaseError] = useState("");
   const [showSendEmail, setshowSendEmail] = useState(false);
-  const [showform, setshowform] = useState("");
+  
   const [userName, setuserName] = useState("");
   const [resetPass, setresetPass] = useState("");
+  
 
   const signInBTN = (eo) => {
     eo.preventDefault();
@@ -62,8 +63,11 @@ const Signin = () => {
         }
       });
   };
+  //LEVEL 3
+  const [showModel, setshowModel] = useState(true);
   const resetpasssword = (eo) => {
     eo.preventDefault();
+    setshowModel(true)
 
     sendPasswordResetEmail(auth, resetPass)
       .then(() => {
@@ -85,10 +89,10 @@ const Signin = () => {
       </Helmet>
       <Header />
       <main>
-        <form className={`forget-password ${showform}`}>
+       {showModel &&  <div className="parent-of-model"><form className={`model`}>
           <div
             onClick={() => {
-              setshowform("");
+              setshowModel(false);
             }}
             className="close"
           >
@@ -106,14 +110,14 @@ const Signin = () => {
             onClick={(eo) => {
               resetpasssword(eo);
             }}
-            className="delete"
+            className="deleted"
           >
             reset password
           </button>
           {showSendEmail && (
             <p className="check-email">pleace check yiur email to reset</p>
           )}
-        </form>
+        </form></div>}
         <form action="">
           {}
           <input
@@ -151,7 +155,7 @@ const Signin = () => {
           </p>
           <p
             onClick={() => {
-              setshowform("show-forget-pass");
+              setshowModel("show-forget-pass");
             }}
             className="forget-pass"
           >
