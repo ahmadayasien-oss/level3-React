@@ -28,7 +28,13 @@
     transform: translate(-50% , -50%);
     /* display: none; */
     
-     transition: 1s;
-      scale: 1;
+     /* transition: 1s; */
+      /* scale: 1; */
    transform: translateY(0);
+   animation: mymove 0.5s ;
+}
+@keyframes mymove {
+0% {scale: 0;transform: translateY(-100vh);}
+
+100% {scale: 1;transform: translateY(0);}
 }

@@ -7,7 +7,7 @@ import { auth } from "../../firebase/config";
 import { Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import { sendEmailVerification } from "firebase/auth";
-import './home.css';
+import "./home.css";
 import { useState } from "react";
 import Model from "pages/shared/model";
 
@@ -20,18 +20,16 @@ const Home = () => {
       console.log("Send a user a verification email");
     });
   };
-    //LEVEL 3
-    const [showModel, setshowModel] = useState(false);
-    function resetpasssword(eo) {
+  //LEVEL 3
+  const [showModel, setshowModel] = useState(false);
+  function resetpasssword(eo) {
     eo.preventDefault();
     setshowModel(true);
-
-
   }
-  
-    const closeModel = (params) => {
-      setshowModel(false)
-    }
+
+  const closeModel = (params) => {
+    setshowModel(false);
+  };
   if (loading) {
     return (
       <div>
@@ -59,19 +57,19 @@ const Home = () => {
           </Helmet>
           <Header />
           <main className="home">
-        {/* Option  filtered Data */}
-        <section className="parent-of-btns mtt flex">
-          <button>Oldest First</button>
-          <button>Newst First</button>
-           <select id="browser">
-            <option value="aa">all tasks</option>
-            <option value="bb">completed</option>
-            <option value="cc">not completed</option>
-           </select>
-        </section>
-        {/* Show all task */}
-        <section className="all-task flex mtt">
-          {/* <article className="one-task">
+            {/* Option  filtered Data */}
+            <section className="parent-of-btns mtt flex">
+              <button>Oldest First</button>
+              <button>Newst First</button>
+              <select id="browser">
+                <option value="aa">all tasks</option>
+                <option value="bb">completed</option>
+                <option value="cc">not completed</option>
+              </select>
+            </section>
+            {/* Show all task */}
+            <section className="all-task flex mtt">
+              {/* <article className="one-task">
             <h2>New task</h2>
             <ul>
               <li>Sup task</li>
@@ -80,21 +78,18 @@ const Home = () => {
             </ul>
             <p className="time">A day ago</p>
           </article> */}
-            <article className="one-task">
-          <Link to="/edit-task">
-            <h2>New task</h2>
-            <ul>
-              <li>Sup task</li>
-              <li>Sup task</li>
+              <article className="one-task">
+                <Link to="/edit-task">
+                  <h2>New task</h2>
+                  <ul>
+                    <li>Sup task</li>
+                    <li>Sup task</li>
+                  </ul>
+                  <p className="time">A day ago</p>
+                </Link>
+              </article>
 
-            </ul>
-            <p className="time">A day ago</p>
-          </Link>
-          </article>
-          
-           
-            
-            {/* <article dir="auto" className="one-task">
+              {/* <article dir="auto" className="one-task">
             <h2>تاسك جديد</h2>
             <ul>
               <li>تاسك 1</li>
@@ -103,36 +98,31 @@ const Home = () => {
             </ul>
             <p className="time">A day ago</p>
           </article> */}
-        </section>
-        {/* add new task */}
-        <section className="mt add-task-btn">
-          <button onClick={() => {
-            setshowModel(true)
-          }}>Add New task <i className="fas fa-plus"></i></button>
-        </section>
-        {showModel && <Model closeModel={closeModel}>
-          
-           <input
-           
-            required
-            placeholder="Add title :"
-            type="text"
-          />
-           <input
-           
-            required
-            placeholder="details"
-            type="text"
-          />
-          <button
-           
-            className="deleted"
-          >
-            Add
-          </button>
-          <button>Submit</button>
-        </Model>
-    }
+            </section>
+            {/* add new task */}
+            <section className="mt add-task-btn">
+              <button
+                onClick={() => {
+                  setshowModel(true);
+                }}
+              >
+                Add New task <i className="fas fa-plus"></i>
+              </button>
+            </section>
+            {showModel && (
+              <Model closeModel={closeModel}>
+            <div className="task-model">
+              <div className="task-model-inner">
+                <input required placeholder="Add title :" type="text" />
+                <div className="details-row flex">
+                <input required placeholder="details" type="text" />
+                <button className="add-btn">Add</button>
+                </div>
+                <button className="submit-btn">Submit</button>
+                </div>
+            </div>
+              </Model>
+            )}
           </main>
           <Footer />
         </div>
@@ -147,8 +137,11 @@ const Home = () => {
           </Helmet>
           <Header />
           <main>
-        <p>   welcome :{user.displayName}  <span>🧡</span></p> 
-           
+            <p>
+              {" "}
+              welcome :{user.displayName} <span>🧡</span>
+            </p>
+
             <p className="pro">please verify your email to continue</p>
             <button
               onClick={() => {
@@ -168,7 +161,7 @@ const Home = () => {
     return (
       <div>
         <Header />
-        
+
         <main>
           <p className="cls">
             please{" "}
