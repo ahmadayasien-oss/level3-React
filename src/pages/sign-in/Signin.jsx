@@ -13,6 +13,7 @@ import { auth } from "../../firebase/config";
 import { useNavigate } from "react-router";
 
 import "./signin.css";
+import Model from "pages/shared/model";
 const Signin = () => {
   let navigate = useNavigate();
   const [email, setEmail] = useState("");
@@ -81,6 +82,10 @@ const Signin = () => {
         console.log(errorCode);
       });
   };
+
+  const closeModel = (params) => {
+    setshowModel(false)
+  }
   return (
     <div>
       {" "}
@@ -89,35 +94,7 @@ const Signin = () => {
       </Helmet>
       <Header />
       <main>
-       {showModel &&  <div className="parent-of-model"><form className={`model`}>
-          <div
-            onClick={() => {
-              setshowModel(false);
-            }}
-            className="close"
-          >
-            X
-          </div>
-          <input
-            onChange={(eo) => {
-              setresetPass(eo.target.value);
-            }}
-            required
-            placeholder="Email :"
-            type="email"
-          />
-          <button
-            onClick={(eo) => {
-              resetpasssword(eo);
-            }}
-            className="deleted"
-          >
-            reset password
-          </button>
-          {showSendEmail && (
-            <p className="check-email">pleace check yiur email to reset</p>
-          )}
-        </form></div>}
+       {showModel &&  <Model closeModel={closeModel}/>}
         <form action="">
           {}
           <input
@@ -155,7 +132,7 @@ const Signin = () => {
           </p>
           <p
             onClick={() => {
-              setshowModel("show-forget-pass");
+              setshowModel(true);
             }}
             className="forget-pass"
           >

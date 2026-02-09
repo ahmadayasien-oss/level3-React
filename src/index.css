@@ -185,3 +185,52 @@ span {
     opacity: 1;
   }
 }
+  /*------ Theme Colors (scoped to MAIN only) ------*/
+
+.App.light main,
+.App.light main h1,
+.App.light main h2,
+.App.light main h3,
+.App.light main h4,
+.App.light main h5,
+.App.light main h6,
+.App.light main p,
+.App.light main li,
+.App.light main label,
+.App.light main span {
+  color: #111;
+}
+
+.App.dark main,
+.App.dark main h1,
+.App.dark main h2,
+.App.dark main h3,
+.App.dark main h4,
+.App.dark main h5,
+.App.dark main h6,
+.App.dark main p,
+.App.dark main li,
+.App.dark main label,
+.App.dark main span {
+  color: #fff;
+}
+
+.App.light main {
+  background-color: #f2f2f2;
+}
+.App.dark main {
+  background-color: #000;
+}
+.App.light main select,
+.App.light main textarea {
+  background-color: #fff;
+  color: #111;
+  border-color: #607d8b;
+}
+.App.dark main select,
+.App.dark main textarea {
+  background-color: #333;
+  color: #fff;
+  border-color: #607d8b;
+}
+

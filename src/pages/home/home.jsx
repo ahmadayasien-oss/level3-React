@@ -8,6 +8,9 @@ import { Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import { sendEmailVerification } from "firebase/auth";
 import './home.css';
+import { useState } from "react";
+import Model from "pages/shared/model";
+
 const Home = () => {
   const [user, loading, error] = useAuthState(auth);
   console.log(user);
@@ -17,6 +20,18 @@ const Home = () => {
       console.log("Send a user a verification email");
     });
   };
+    //LEVEL 3
+    const [showModel, setshowModel] = useState(false);
+    function resetpasssword(eo) {
+    eo.preventDefault();
+    setshowModel(true);
+
+
+  }
+  
+    const closeModel = (params) => {
+      setshowModel(false)
+    }
   if (loading) {
     return (
       <div>
@@ -91,8 +106,11 @@ const Home = () => {
         </section>
         {/* add new task */}
         <section className="mt add-task-btn">
-          <button>Add New task <i className="fas fa-plus"></i></button>
+          <button onClick={() => {
+            setshowModel(true)
+          }}>Add New task <i className="fas fa-plus"></i></button>
         </section>
+        {showModel && <Model closeModel={closeModel}/>}
           </main>
           <Footer />
         </div>
