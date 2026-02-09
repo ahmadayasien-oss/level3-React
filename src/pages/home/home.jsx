@@ -110,7 +110,29 @@ const Home = () => {
             setshowModel(true)
           }}>Add New task <i className="fas fa-plus"></i></button>
         </section>
-        {showModel && <Model closeModel={closeModel}/>}
+        {showModel && <Model closeModel={closeModel}>
+          
+           <input
+           
+            required
+            placeholder="Add title :"
+            type="text"
+          />
+           <input
+           
+            required
+            placeholder="details"
+            type="text"
+          />
+          <button
+           
+            className="deleted"
+          >
+            Add
+          </button>
+          <button>Submit</button>
+        </Model>
+    }
           </main>
           <Footer />
         </div>

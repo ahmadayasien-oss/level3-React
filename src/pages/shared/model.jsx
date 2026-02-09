@@ -1,6 +1,6 @@
 import React from 'react';
-
-const Model = ({closeModel}) => {
+import './model.css';
+const Model = ({closeModel , children}) => {
     return (
       <div className="parent-of-model"><form className={`model`}>
           <div
@@ -12,29 +12,11 @@ const Model = ({closeModel}) => {
           >
             X
           </div>
-        
-        </form></div>
+        {children}
+        </form>
+        </div>
     );
 }
 
 export default Model;
 
-//  <input
-//             onChange={(eo) => {
-//               setresetPass(eo.target.value);
-//             }}
-//             required
-//             placeholder="Email :"
-//             type="email"
-//           />
-//           <button
-//             onClick={(eo) => {
-//               resetpasssword(eo);
-//             }}
-//             className="deleted"
-//           >
-//             reset password
-//           </button>
-//           {showSendEmail && (
-//             <p className="check-email">pleace check yiur email to reset</p>
-//           )}

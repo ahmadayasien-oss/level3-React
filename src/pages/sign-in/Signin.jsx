@@ -65,7 +65,7 @@ const Signin = () => {
       });
   };
   //LEVEL 3
-  const [showModel, setshowModel] = useState(true);
+  const [showModel, setshowModel] = useState(false);
   const resetpasssword = (eo) => {
     eo.preventDefault();
     setshowModel(true)
@@ -94,7 +94,28 @@ const Signin = () => {
       </Helmet>
       <Header />
       <main>
-       {showModel &&  <Model closeModel={closeModel}/>}
+       {showModel &&  <Model closeModel={closeModel}>
+           <input
+            onChange={(eo) => {
+              setresetPass(eo.target.value);
+            }}
+            required
+            placeholder="Email :"
+            type="email"
+          />
+          <button
+            onClick={(eo) => {
+              resetpasssword(eo);
+            }}
+            className="deleted"
+          >
+            reset password
+          </button>
+          {showSendEmail && (
+            <p className="check-email">pleace check yiur email to reset</p>
+          )}
+        </Model>
+     }
         <form action="">
           {}
           <input

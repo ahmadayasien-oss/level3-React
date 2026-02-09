@@ -1,37 +1,4 @@
-.parent-of-model{
-    /* border: 5px solid red; */
-    position: fixed;
-    top: 0%;
-    bottom: 0%;
-    right: 0%;
-    left: 0%;
-    background-color: rgb(0, 0, 0,0.45);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
 
-
-.model{
-    background-color: whitesmoke;
-    width: 400px;
-    height: 300px;
-    border-radius: 12px;
-    display: flex;
-    flex-direction: column;
-    gap: 15px;
-    align-items: center;
-    justify-content: center;
-    /* position: fixed; */
-    top: 50%;
-    left: 50%;
-    transform: translate(-50% , -50%);
-    /* display: none; */
-    
-     transition: 1s;
-      scale: 1;
-   transform: translateY(0);
-}
 .close{
     color: #111;
     font-size: 30px;
