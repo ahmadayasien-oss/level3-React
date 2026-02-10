@@ -13,7 +13,7 @@ import Model from "pages/shared/model";
 
 const Home = () => {
   const [user, loading, error] = useAuthState(auth);
-  console.log(user);
+  // console.log(user);
   const sendEmail = () => {
     sendEmailVerification(auth.currentUser).then(() => {
       // Email verification sent!
@@ -22,6 +22,14 @@ const Home = () => {
   };
   //LEVEL 3
   const [showModel, setshowModel] = useState(false);
+  const [array, setarray] = useState([]);
+    const [subTask, setsubTask] = useState("");
+const addBTN = () => {
+  array.push(subTask)
+  console.log(array);
+  setsubTask("")
+}
+
   function resetpasssword(eo) {
     eo.preventDefault();
     setshowModel(true);
@@ -115,9 +123,26 @@ const Home = () => {
               <div className="task-model-inner">
                 <input required placeholder="Add title :" type="text" />
                 <div className="details-row flex">
-                <input required placeholder="details" type="text" />
-                <button className="add-btn">Add</button>
+                <input onChange={(eo) => {
+                  setsubTask(eo.target.value)
+                }} required placeholder="details" type="text" value={subTask} />
+                <button onClick={(eo) => {
+                  eo.preventDefault();
+                  addBTN()
+                }} className="add-btn">Add</button>
                 </div>
+                <ul>
+                {array.map((item) => (
+                  <li key={item}>{item}</li>
+                )
+                  
+                )}
+                </ul>
+                {/* <ul>
+                  <li>html</li>
+                  <li>css</li>
+                </ul>
+                 */}
                 <button className="submit-btn">Submit</button>
                 </div>
             </div>

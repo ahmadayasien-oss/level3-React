@@ -8,11 +8,13 @@ import { useAuthState } from 'react-firebase-hooks/auth';
 import { auth } from '../firebase/config';
 import { useNavigate } from "react-router";
 import { Link, NavLink } from "react-router-dom";
+// import { useState } from "react";
 
 
 const Html = () => {
      const navigate = useNavigate();
       const [user, loading, error] = useAuthState(auth);
+      // const [array, setarray] = useState(["html" ,"css" , "js"]);
 
      useEffect(() => {
     if(!user && !loading){
@@ -48,24 +50,27 @@ const Html = () => {
                     <title>About page</title>
                   </Helmet>
    <Header/>
-   <main> 
+   
      <main >
           <p>   welcome :{user.displayName}<span>🧡</span></p> 
-              
+              {/* {array.map((item) => (
+                 <div key={item}>
+                  <h3 >{item}</h3>
+                 </div>
+              ))} */}
         </main>
-    </main>
+    {/* </main> */}
     {!user && <main> <p className='cls'>
          please <Link style={{fontSize:"30px"}} to="/signin">sign in</Link> to continue <span>🧡</span>
          </p>
+         
         </main>}
   
   <Footer/>
         </div>
     );
      }
-     if(!user.emailVerified){
-         navigate("/")
-     }
+   
   }
    
 }
