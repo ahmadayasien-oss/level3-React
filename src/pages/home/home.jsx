@@ -3,17 +3,20 @@ import Header from "../../comp/Header";
 import Footer from "../../comp/Footer";
 
 import { useAuthState } from "react-firebase-hooks/auth";
-import { auth } from "../../firebase/config";
+import { auth, db } from "../../firebase/config";
 import { Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import { sendEmailVerification } from "firebase/auth";
 import "./home.css";
 import { useState } from "react";
 import Model from "pages/shared/model";
+import { doc, setDoc } from "firebase/firestore";
+
 
 const Home = () => {
+  // console.log(typeof(new Date().getTime()));
   const [user, loading, error] = useAuthState(auth);
-  // console.log(user);
+  //  console.log(user.uid);
   const sendEmail = () => {
     sendEmailVerification(auth.currentUser).then(() => {
       // Email verification sent!
@@ -24,6 +27,7 @@ const Home = () => {
   const [showModel, setshowModel] = useState(false);
   const [array, setarray] = useState([]);
     const [subTask, setsubTask] = useState("");
+    const [taskTitle, settaskTitle] = useState("");
 const addBTN = () => {
   array.push(subTask)
   console.log(array);
@@ -121,7 +125,11 @@ const addBTN = () => {
               <Model closeModel={closeModel}>
             <div className="task-model">
               <div className="task-model-inner">
-                <input required placeholder="Add title :" type="text" />
+                <input value={taskTitle}
+                 onChange={(eo) => {
+                  settaskTitle(eo.target.value)
+                }}
+                 required placeholder="Add title :" type="text" />
                 <div className="details-row flex">
                 <input onChange={(eo) => {
                   setsubTask(eo.target.value)
@@ -143,7 +151,20 @@ const addBTN = () => {
                   <li>css</li>
                 </ul>
                  */}
-                <button className="submit-btn">Submit</button>
+                <button onClick={async(eo) => {
+                  eo.preventDefault();
+                  console.log("waiting");
+                  const taskId = new Date().getTime();
+                  await setDoc(doc(db, user.uid, `${taskId}`), {
+title: taskTitle,
+details: array,
+id : taskId
+});
+console.log("done");
+
+settaskTitle("")
+setarray([])
+                }} className="submit-btn">Submit</button>
                 </div>
             </div>
               </Model>
