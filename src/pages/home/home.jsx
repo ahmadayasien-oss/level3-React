@@ -28,6 +28,9 @@ const Home = () => {
   const [array, setarray] = useState([]);
     const [subTask, setsubTask] = useState("");
     const [taskTitle, settaskTitle] = useState("");
+        const [showLoading, setshowLoading] = useState(false);
+         const [showMessage, setshowMessage] = useState(false);
+
 const addBTN = () => {
   array.push(subTask)
   console.log(array);
@@ -153,22 +156,33 @@ const addBTN = () => {
                  */}
                 <button onClick={async(eo) => {
                   eo.preventDefault();
-                  console.log("waiting");
+                  setshowLoading(true)
+                  // console.log("waiting");
                   const taskId = new Date().getTime();
                   await setDoc(doc(db, user.uid, `${taskId}`), {
 title: taskTitle,
 details: array,
 id : taskId
 });
-console.log("done");
+// console.log("done");
+setshowLoading(false)
 
 settaskTitle("")
 setarray([])
-                }} className="submit-btn">Submit</button>
+setshowModel(false)
+setshowMessage(true)
+setTimeout(() => {
+  setshowMessage(false)
+},5000)
+                }} className="submit-btn">
+                {/* Submit */}
+                {showLoading ? <div className="my-spinner"></div> : "submit"}
+                </button>
                 </div>
             </div>
               </Model>
             )}
+            <p style={{right:showMessage? "5vw": "-100vw"}} className="task-message">Tadk Added Successfully <i className="fa-solid fa-check-to-slot"></i></p>
           </main>
           <Footer />
         </div>
