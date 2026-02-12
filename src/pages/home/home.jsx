@@ -11,7 +11,7 @@ import "./home.css";
 import { useState } from "react";
 import Model from "pages/shared/model";
 import { doc, setDoc } from "firebase/firestore";
-
+import HomeModel from "./HomeModel";
 
 const Home = () => {
   // console.log(typeof(new Date().getTime()));
@@ -26,24 +26,53 @@ const Home = () => {
   //LEVEL 3
   const [showModel, setshowModel] = useState(false);
   const [array, setarray] = useState([]);
-    const [subTask, setsubTask] = useState("");
-    const [taskTitle, settaskTitle] = useState("");
-        const [showLoading, setshowLoading] = useState(false);
-         const [showMessage, setshowMessage] = useState(false);
+  const [subTask, setsubTask] = useState("");
+  const [taskTitle, settaskTitle] = useState("");
+  const [showLoading, setshowLoading] = useState(false);
+  const [showMessage, setshowMessage] = useState(false);
 
-const addBTN = () => {
-  array.push(subTask)
-  console.log(array);
-  setsubTask("")
-}
+  // function resetpasssword(eo) {
+  //   eo.preventDefault();
+  //   setshowModel(true);
+  // }
 
-  function resetpasssword(eo) {
+  /**** function of model */
+  const addBTN = (eo) => {
     eo.preventDefault();
-    setshowModel(true);
-  }
+    array.push(subTask);
+    console.log(array);
+    setsubTask("");
+  };
 
-  const closeModel = (params) => {
+  const closeModel = () => {
     setshowModel(false);
+  };
+  const titleInput = (eo) => {
+    settaskTitle(eo.target.value);
+  };
+  const detailsInput = (eo) => {
+    setsubTask(eo.target.value);
+  };
+  const submitBTN = async (eo) => {
+    eo.preventDefault();
+    setshowLoading(true);
+    // console.log("waiting");
+    const taskId = new Date().getTime();
+    await setDoc(doc(db, user.uid, `${taskId}`), {
+      title: taskTitle,
+      details: array,
+      id: taskId,
+    });
+    // console.log("done");
+    setshowLoading(false);
+
+    settaskTitle("");
+    setarray([]);
+    setshowModel(false);
+    setshowMessage(true);
+    setTimeout(() => {
+      setshowMessage(false);
+    }, 3000);
   };
   if (loading) {
     return (
@@ -125,64 +154,25 @@ const addBTN = () => {
               </button>
             </section>
             {showModel && (
-              <Model closeModel={closeModel}>
-            <div className="task-model">
-              <div className="task-model-inner">
-                <input value={taskTitle}
-                 onChange={(eo) => {
-                  settaskTitle(eo.target.value)
-                }}
-                 required placeholder="Add title :" type="text" />
-                <div className="details-row flex">
-                <input onChange={(eo) => {
-                  setsubTask(eo.target.value)
-                }} required placeholder="details" type="text" value={subTask} />
-                <button onClick={(eo) => {
-                  eo.preventDefault();
-                  addBTN()
-                }} className="add-btn">Add</button>
-                </div>
-                <ul>
-                {array.map((item) => (
-                  <li key={item}>{item}</li>
-                )
-                  
-                )}
-                </ul>
-                {/* <ul>
-                  <li>html</li>
-                  <li>css</li>
-                </ul>
-                 */}
-                <button onClick={async(eo) => {
-                  eo.preventDefault();
-                  setshowLoading(true)
-                  // console.log("waiting");
-                  const taskId = new Date().getTime();
-                  await setDoc(doc(db, user.uid, `${taskId}`), {
-title: taskTitle,
-details: array,
-id : taskId
-});
-// console.log("done");
-setshowLoading(false)
-
-settaskTitle("")
-setarray([])
-setshowModel(false)
-setshowMessage(true)
-setTimeout(() => {
-  setshowMessage(false)
-},5000)
-                }} className="submit-btn">
-                {/* Submit */}
-                {showLoading ? <div className="my-spinner"></div> : "submit"}
-                </button>
-                </div>
-            </div>
-              </Model>
+              <HomeModel
+                titleInput={titleInput}
+                addBTN={addBTN}
+                detailsInput={detailsInput}
+                submitBTN={submitBTN}
+                closeModel={closeModel}
+                taskTitle={taskTitle}
+                subTask={subTask}
+                array={array}
+                showLoading={showLoading}
+              />
             )}
-            <p style={{right:showMessage? "5vw": "-100vw"}} className="task-message">Tadk Added Successfully <i className="fa-solid fa-check-to-slot"></i></p>
+            <p
+              style={{ right: showMessage ? "5vw" : "-100vw" }}
+              className="task-message"
+            >
+              Tadk Added Successfully{" "}
+              <i className="fa-solid fa-check-to-slot"></i>
+            </p>
           </main>
           <Footer />
         </div>
