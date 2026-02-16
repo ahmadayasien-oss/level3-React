@@ -9,9 +9,9 @@ import { Helmet } from "react-helmet-async";
 import { sendEmailVerification } from "firebase/auth";
 import "./home.css";
 import { useState } from "react";
-import Model from "pages/shared/model";
 import { doc, setDoc } from "firebase/firestore";
 import HomeModel from "./HomeModel";
+import AllTasksSection from "./AllTasksSection";
 
 const Home = () => {
   // console.log(typeof(new Date().getTime()));
@@ -39,7 +39,10 @@ const Home = () => {
   /**** function of model */
   const addBTN = (eo) => {
     eo.preventDefault();
-    array.push(subTask);
+    if(!array.includes(subTask)){
+      array.push(subTask)
+    }
+    
     console.log(array);
     setsubTask("");
   };
@@ -54,6 +57,7 @@ const Home = () => {
     setsubTask(eo.target.value);
   };
   const submitBTN = async (eo) => {
+    
     eo.preventDefault();
     setshowLoading(true);
     // console.log("waiting");
@@ -112,37 +116,7 @@ const Home = () => {
               </select>
             </section>
             {/* Show all task */}
-            <section className="all-task flex mtt">
-              {/* <article className="one-task">
-            <h2>New task</h2>
-            <ul>
-              <li>Sup task</li>
-              <li>Sup task</li>
-
-            </ul>
-            <p className="time">A day ago</p>
-          </article> */}
-              <article className="one-task">
-                <Link to="/edit-task">
-                  <h2>New task</h2>
-                  <ul>
-                    <li>Sup task</li>
-                    <li>Sup task</li>
-                  </ul>
-                  <p className="time">A day ago</p>
-                </Link>
-              </article>
-
-              {/* <article dir="auto" className="one-task">
-            <h2>تاسك جديد</h2>
-            <ul>
-              <li>تاسك 1</li>
-              <li>تاسك 2</li>
-
-            </ul>
-            <p className="time">A day ago</p>
-          </article> */}
-            </section>
+           <AllTasksSection user={user}/>
             {/* add new task */}
             <section className="mt add-task-btn">
               <button
