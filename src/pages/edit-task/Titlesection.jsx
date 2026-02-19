@@ -1,15 +1,35 @@
 import React from 'react';
-import { useCollection } from "react-firebase-hooks/firestore";
-import { collection } from "firebase/firestore";
+import { useDocument } from "react-firebase-hooks/firestore";
+import { doc } from "firebase/firestore"
 import { db } from '../../firebase/config';
 
-const Titlesection = ({user}) => {
-    const [value, loading, error] = useCollection(collection(db,user.uid));
+const Titlesection = ({user , stringId}) => {
+    const [value, loading, error] = useDocument(doc(db, user.uid, stringId));
+    if (loading) {
+    return (
+      <div>
+       
+        <main className="load">
+          <p>loading .........</p>
+        </main>
+        
+      </div>
+    );
+  }
+  if (error) {
+    return (
+      <div>
+        <p>Error :</p>
+      </div>
+    );
+  }
+   
+if(value){
     return (
          <section className="title center">
           <h1>
             <input
-              value={"Ahmad yaseen"}
+              defaultValue={value.data().title}
               className="title-input center"
               type="text"
             />
@@ -17,7 +37,8 @@ const Titlesection = ({user}) => {
           </h1>
         </section>
 
-    );
+    )
+  }
 }
 
 export default Titlesection;

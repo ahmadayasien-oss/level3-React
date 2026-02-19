@@ -46,7 +46,7 @@
   justify-content: space-between;
 }
 
-.edit-task .time {
+.edit-task .time time{
   font-size: 12px;
   color: #4876c4;
 }

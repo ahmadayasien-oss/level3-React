@@ -58,7 +58,7 @@
         text-align: start;
         margin: 0px 10px;
 }
-.home .all-task .one-task .time{
+.home .all-task .one-task .time time{
         font-size: 12px;
         font-weight: normal;
         /* text-align: right; */

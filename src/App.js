@@ -26,7 +26,7 @@ function App() {
 <Route  path = "/" element ={<Home/>} />
 <Route  path = "/Signup" element ={<Signup/>} />
 <Route  path = "/Signin" element ={<Signin/>} />
-<Route path="/edit-task" element={<EditTask/>} />
+<Route path="/edit-task/:stringId" element={<EditTask/>} />
 <Route  path = "/About" element ={<About/>} />
 <Route  path = "/profile" element ={<Profile/>} />
 <Route  path = "*" element ={<Error404/>} />
