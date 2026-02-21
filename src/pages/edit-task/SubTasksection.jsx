@@ -1,12 +1,16 @@
-import React from 'react';
-import { useCollection } from "react-firebase-hooks/firestore";
-import { collection } from "firebase/firestore";
+import React, { useState } from 'react';
+
+
 import { db } from '../../firebase/config';
 import { useDocument } from "react-firebase-hooks/firestore";
-import { doc } from "firebase/firestore"
+
 import Moment from 'react-moment';
-const SubTasksection = ({user , stringId}) => {
+import { arrayUnion, doc, updateDoc } from "firebase/firestore";
+
+const SubTasksection = ({user , stringId , completecheckbox,trachicon}) => {
         const [value, loading, error] = useDocument(doc(db, user.uid, stringId));
+  const [showAddNewTask, setshowAddNewTask] = useState(false);
+  const [subTaskk, setsubTaskk] = useState("");
 
          if (loading) {
     return (
@@ -32,7 +36,9 @@ const SubTasksection = ({user , stringId}) => {
           <div className="parent-time">
             <p className="time"><Moment className="pro" ago fromNow date={value.data().id}/></p>
             <div>
-              <input id="checkbox" type="checkbox" />
+              <input onChange={async(eo) => {
+                completecheckbox(eo)
+       }} checked={value.data().complete} id="checkbox" type="checkbox" />
               <label htmlFor="checkbox">Completed </label>
             </div>
           </div>
@@ -42,13 +48,38 @@ const SubTasksection = ({user , stringId}) => {
             return(
               <li key={item} className="card-task flex">
               <p> {item} </p>
-              <i className="fa-solid fa-trash"></i>
+              <i onClick={() => {
+                trachicon(item)
+              }}
+              className="fa-solid fa-trash"></i>
             </li>
             )
           })}
 
           
           </ul>
+        {showAddNewTask &&   <div className='add-new-task flex'>
+            <input onChange={(eo) => {
+              setsubTaskk(eo.target.value)
+            }} className='add-task'/>
+            <button onClick={async() => {
+              await updateDoc(doc(db, user.uid, stringId), {
+details: arrayUnion(subTaskk),
+});
+setsubTaskk("");
+            }} className='add'>add</button>
+            <button onClick={() => {
+              setshowAddNewTask(false)
+            }} className='cencel'>cencel</button>
+          </div>}
+
+         <div className='center mtt'>
+             <button onClick={() => {
+              setshowAddNewTask(true)
+             }} className="add-more-btn">
+             Add more <i className="fa-solid fa-plus"></i>
+           </button>
+         </div>
         </section>
     );
   }

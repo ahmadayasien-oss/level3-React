@@ -25,14 +25,14 @@ if(value){
     <section className="all-task flex mtt">
    {value.docs.map((item) => {
     return(
-         <article className="one-task">
+         <article key={item.data().id} className="one-task">
         <Link to={`/edit-task/${item.data().id}`}>
           <h2>{item.data().title}</h2>
           <ul>
             {item.data().details.map((item,index) => {
               if(index < 2){
               return(
-                <li>{item}</li>
+                <li key={item}>{item}</li>
               )
               }else{
                 return false

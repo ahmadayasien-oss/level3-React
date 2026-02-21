@@ -4,16 +4,47 @@ import { Helmet } from "react-helmet-async";
 import Header from "../../comp/Header";
 import Footer from "../../comp/Footer";
 
-import {  auth} from "../../firebase/config";
+import { auth } from "../../firebase/config";
 import { useAuthState } from "react-firebase-hooks/auth";
 import Titlesection from "./Titlesection";
 import SubTasksection from "./SubTasksection";
 import Btnsection from "./Btnsection";
 import { useParams } from "react-router-dom";
-
+import { db } from "../../firebase/config";
+import { arrayRemove, doc, updateDoc } from "firebase/firestore";
 const EditTask = () => {
-    const [user, loading, error] = useAuthState(auth);
-let { stringId } = useParams();
+  const [user, loading, error] = useAuthState(auth);
+  let { stringId } = useParams();
+  ////////
+  // 1-title function
+  const TitleInput = async (eo) => {
+    await updateDoc(doc(db, user.uid, stringId), {
+      title: eo.target.value,
+    });
+  };
+  ////////
+  // 2-sub task function
+  const completecheckbox = async (eo) => {
+    if (eo.target.checked) {
+      await updateDoc(doc(db, user.uid, stringId), {
+        complete: true,
+      });
+    } else {
+      await updateDoc(doc(db, user.uid, stringId), {
+        complete: false,
+      });
+    }
+  };
+  const trachicon = async (item) => {
+    await updateDoc(doc(db, user.uid, stringId), {
+      details: arrayRemove(item),
+    });
+  };
+
+  ////////
+  // 3-button function
+  const addBtn = (eo) => {};
+  const deleteBtn = (eo) => {};
 
   if (loading) {
     return (
@@ -33,27 +64,35 @@ let { stringId } = useParams();
       </div>
     );
   }
-if(user){
-  return (
-    <div>
-      <Helmet>
-        <title>edit task page</title>
-      </Helmet>
-      <Header />
-      <div className="edit-task">
-        {/* Title */}
-      <Titlesection user={user} stringId={stringId}/>
-        {/* Sub-tasks section */}
-       <SubTasksection user={user} stringId={stringId}/>
+  if (user) {
+    return (
+      <div>
+        <Helmet>
+          <title>edit task page</title>
+        </Helmet>
+        <Header />
+        <div className="edit-task">
+          {/* Title */}
+          <Titlesection
+            user={user}
+            stringId={stringId}
+            TitleInput={TitleInput}
+          />
+          {/* Sub-tasks section */}
+          <SubTasksection
+            user={user}
+            stringId={stringId}
+            completecheckbox={completecheckbox}
+            trachicon={trachicon}
+          />
 
-        {/* Add-more BTN && Delete BTN */}
-<Btnsection user={user} stringId={stringId}/>
-       
+          {/* Add-more BTN && Delete BTN */}
+          <Btnsection user={user} stringId={stringId} />
+        </div>
+
+        <Footer />
       </div>
-
-      <Footer />
-    </div>
-  );
+    );
   }
 };
 

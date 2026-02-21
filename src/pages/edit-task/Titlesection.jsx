@@ -1,9 +1,9 @@
 import React from 'react';
 import { useDocument } from "react-firebase-hooks/firestore";
-import { doc } from "firebase/firestore"
 import { db } from '../../firebase/config';
+import { doc} from "firebase/firestore";
 
-const Titlesection = ({user , stringId}) => {
+const Titlesection = ({user , stringId ,TitleInput}) => {
     const [value, loading, error] = useDocument(doc(db, user.uid, stringId));
     if (loading) {
     return (
@@ -28,7 +28,11 @@ if(value){
     return (
          <section className="title center">
           <h1>
-            <input
+            <input onChange={async(eo) => {
+            TitleInput(eo)
+            }
+
+           } 
               defaultValue={value.data().title}
               className="title-input center"
               type="text"

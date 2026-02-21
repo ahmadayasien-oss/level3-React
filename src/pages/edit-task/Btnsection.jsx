@@ -6,12 +6,10 @@ const Btnsection = ({user ,stringId}) => {
     const [value, loading, error] = useCollection(collection(db,user.uid));
     return (
        <section className="center mtt">
-          <button className="add-more-btn">
-            Add more <i className="fa-solid fa-plus"></i>
-          </button>
+        
 
           <div>
-            <button className="deleted mtt">Delete task</button>
+            <button className="deleted mt">Delete task</button>
             
           </div>
         </section>
