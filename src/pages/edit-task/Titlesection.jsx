@@ -1,8 +1,8 @@
 import React from 'react';
 import { useDocument } from "react-firebase-hooks/firestore";
 import { db } from '../../firebase/config';
-import { doc} from "firebase/firestore";
-
+// import { deleteField, doc, updateDoc} from "firebase/firestore";
+import {  doc } from "firebase/firestore";
 const Titlesection = ({user , stringId ,TitleInput}) => {
     const [value, loading, error] = useDocument(doc(db, user.uid, stringId));
     if (loading) {
@@ -39,6 +39,12 @@ if(value){
             />
             <i className="fa-regular fa-pen-to-square"></i>
           </h1>
+           {/* <button onClick={async() => {
+            await updateDoc(doc(db, user.uid, stringId), {
+title: deleteField()
+});
+
+           }} className='deleted'>delete title</button> */}
         </section>
 
     )

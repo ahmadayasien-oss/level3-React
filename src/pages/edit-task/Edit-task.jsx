@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import "./edit-task.css";
 import { Helmet } from "react-helmet-async";
 import Header from "../../comp/Header";
@@ -9,9 +9,9 @@ import { useAuthState } from "react-firebase-hooks/auth";
 import Titlesection from "./Titlesection";
 import SubTasksection from "./SubTasksection";
 import Btnsection from "./Btnsection";
-import { useParams } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 import { db } from "../../firebase/config";
-import { arrayRemove, doc, updateDoc } from "firebase/firestore";
+import { arrayRemove, deleteDoc, doc, updateDoc } from "firebase/firestore";
 const EditTask = () => {
   const [user, loading, error] = useAuthState(auth);
   let { stringId } = useParams();
@@ -43,8 +43,13 @@ const EditTask = () => {
 
   ////////
   // 3-button function
-  const addBtn = (eo) => {};
-  const deleteBtn = (eo) => {};
+  const navigate = useNavigate();
+  const [showData, setshowData] = useState(false);
+  const deleteBtn = async(eo) => {
+    setshowData(true)
+    await deleteDoc(doc(db, user.uid, stringId));
+navigate("/" , {replace : true});
+  };
 
   if (loading) {
     return (
@@ -71,6 +76,7 @@ const EditTask = () => {
           <title>edit task page</title>
         </Helmet>
         <Header />
+       {showData ? <main>loading </main>:
         <div className="edit-task">
           {/* Title */}
           <Titlesection
@@ -87,8 +93,8 @@ const EditTask = () => {
           />
 
           {/* Add-more BTN && Delete BTN */}
-          <Btnsection user={user} stringId={stringId} />
-        </div>
+          <Btnsection user={user} stringId={stringId} deleteBtn={deleteBtn} />
+        </div>}
 
         <Footer />
       </div>
