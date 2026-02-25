@@ -44,6 +44,11 @@
         
  
 }
+.home .task-link{
+        /* border: 5px solid red; */
+        display: block;
+        height: 100%;
+}
 .home .all-task .one-task h2{
         font-size: 25px;
         margin-top: 15px;

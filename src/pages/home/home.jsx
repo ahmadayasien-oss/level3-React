@@ -106,16 +106,7 @@ const Home = () => {
           </Helmet>
           <Header />
           <main className="home">
-            {/* Option  filtered Data */}
-            <section className="parent-of-btns mtt flex">
-              <button>Oldest First</button>
-              <button>Newst First</button>
-              <select id="browser">
-                <option value="aa">all tasks</option>
-                <option value="bb">completed</option>
-                <option value="cc">not completed</option>
-              </select>
-            </section>
+          
             {/* Show all task */}
            <AllTasksSection user={user}/>
             {/* add new task */}

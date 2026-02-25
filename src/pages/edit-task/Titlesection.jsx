@@ -1,9 +1,11 @@
-import React from 'react';
+import React, { useRef } from 'react';
 import { useDocument } from "react-firebase-hooks/firestore";
 import { db } from '../../firebase/config';
 // import { deleteField, doc, updateDoc} from "firebase/firestore";
 import {  doc } from "firebase/firestore";
 const Titlesection = ({user , stringId ,TitleInput}) => {
+    const inputElement = useRef(null);
+
     const [value, loading, error] = useDocument(doc(db, user.uid, stringId));
     if (loading) {
     return (
@@ -28,7 +30,9 @@ if(value){
     return (
          <section className="title center">
           <h1>
-            <input onChange={async(eo) => {
+            <input style={{textDecoration:value.data().complete?"line-through  red":null}}
+             ref={inputElement}
+ onChange={async(eo) => {
             TitleInput(eo)
             }
 
@@ -37,7 +41,10 @@ if(value){
               className="title-input center"
               type="text"
             />
-            <i className="fa-regular fa-pen-to-square"></i>
+            <i onClick={() => {
+                              inputElement.current.focus();
+
+            }} className="fa-regular fa-pen-to-square"></i>
           </h1>
            {/* <button onClick={async() => {
             await updateDoc(doc(db, user.uid, stringId), {

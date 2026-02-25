@@ -1,4 +1,4 @@
-import React from 'react';
+// import React, { useRef } from 'react';
 import Header from '../comp/Header';
 import Footer from '../comp/Footer';
 
@@ -12,6 +12,7 @@ import { Link, NavLink } from "react-router-dom";
 
 
 const Html = () => {
+  // const inputElement = useRef(null);
      const navigate = useNavigate();
       const [user, loading, error] = useAuthState(auth);
       // const [array, setarray] = useState(["html" ,"css" , "js"]);
@@ -58,6 +59,13 @@ const Html = () => {
                   <h3 >{item}</h3>
                  </div>
               ))} */}
+
+              {/* useRef */}
+              {/* <button onClick={() => {
+                inputElement.current.focus();
+              }} className='delete'>click</button>
+              <input ref={inputElement}
+ type="text" id='a' /> */}
         </main>
     {/* </main> */}
     {!user && <main> <p className='cls'>
