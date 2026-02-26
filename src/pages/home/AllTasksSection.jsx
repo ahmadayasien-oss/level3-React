@@ -1,5 +1,5 @@
 import { useCollection } from "react-firebase-hooks/firestore";
-import { collection, orderBy, query } from "firebase/firestore";
+import { collection, orderBy, query, where } from "firebase/firestore";
 import { db } from "../../firebase/config";
 import { Link } from "react-router-dom";
 import Moment from "react-moment";
@@ -8,12 +8,18 @@ import { useState } from "react";
 const AllTasksSection = ({ user }) => {
   // const [value, loading, error] = useCollection(collection(db, user.uid));
   // const [order, setorder] = useState("asc");
+  const allTasks = query(collection(db, user.uid), orderBy("id"));
+  const completedTasks = query(collection(db, user.uid), where("complete","==",true));
+  const uncompletedTsaks = query(collection(db, user.uid), where("complete","==",false));
+
   const [initialdata, setinitialdata] = useState(
-    query(collection(db, user.uid), orderBy("id", "asc")),
-  );
+    allTasks
+  )
+  ;
 
   const [value, loading, error] = useCollection(initialdata);
   const [isFullOpacity, setisFullOpacity] = useState(false);
+  const [selectValue, setselectValue] = useState("aa");
   if (loading) {
     return (
       <main className="load">
@@ -36,29 +42,45 @@ const AllTasksSection = ({ user }) => {
           style={{ justifyContent: "center" }}
           className="parent-of-btns mtt flex"
         >
-          <button
-            style={{ opacity: isFullOpacity ? "1" : "0.3" }}
-            onClick={() => {
-              setisFullOpacity(true)
-              setinitialdata(
-                query(collection(db, user.uid), orderBy("id", "desc")),
-              );
-            }}
-          >
-            Newst First
-          </button>
-          <button
-            style={{ opacity: isFullOpacity ? "0.3" : "1" }}
-            onClick={() => {
+        {selectValue ==="aa" &&  <div>
+           <button
+             style={{ opacity: isFullOpacity ? "1" : "0.3" }}
+             onClick={() => {
+               setisFullOpacity(true)
+               setinitialdata(
+                 query(collection(db, user.uid), orderBy("id", "desc")),
+               );
+             }}
+           >
+             Newst First
+           </button>
+           <button
+             style={{ opacity: isFullOpacity ? "0.3" : "1" }}
+             onClick={() => {
+               setisFullOpacity(false)
+               setinitialdata(
+                 query(collection(db, user.uid), orderBy("id", "asc")),
+               );
+             }}
+           >
+             Oldest First
+           </button>
+         </div> }
+          <select value={selectValue} onChange={(eo) => {
+          if(eo.target.value=="aa")
+            { 
               setisFullOpacity(false)
-              setinitialdata(
-                query(collection(db, user.uid), orderBy("id", "asc")),
-              );
-            }}
-          >
-            Oldest First
-          </button>
-          <select id="browser">
+              setselectValue("aa")
+              setinitialdata( allTasks)
+         }else if (eo.target.value=="bb"){
+          setselectValue("bb")
+         setinitialdata(completedTasks )
+        }else if(eo.target.value=="cc"){
+          setselectValue("cc")
+          setinitialdata( uncompletedTsaks)
+        }
+
+         }} id="browser">
             <option value="aa">all tasks</option>
             <option value="bb">completed</option>
             <option value="cc">not completed</option>
