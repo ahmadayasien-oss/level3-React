@@ -66,7 +66,8 @@ const AllTasksSection = ({ user }) => {
              Oldest First
            </button>
          </div> }
-          <select value={selectValue} onChange={(eo) => {
+          <select style={{alignSelf:"flex-end"}}
+           value={selectValue} onChange={(eo) => {
           if(eo.target.value=="aa")
             { 
               setisFullOpacity(false)

@@ -153,7 +153,7 @@ main {
   min-height: calc(100vh - 128.64px);
 
   font-size: 30px;
-  font-weight: bold;
+  /* font-weight: bold; */
   line-height: 50px;
 
   display: flex;
