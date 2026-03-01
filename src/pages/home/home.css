@@ -84,6 +84,7 @@
         }
         .home .add-task-btn button fa-plus{
                 font-size: 13px;
+                margin: 0 5px;
 
         }
         .task-model *{

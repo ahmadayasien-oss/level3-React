@@ -4,6 +4,7 @@ import { db } from "../../firebase/config";
 import { Link } from "react-router-dom";
 import Moment from "react-moment";
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 
 const AllTasksSection = ({ user }) => {
   // const [value, loading, error] = useCollection(collection(db, user.uid));
@@ -20,6 +21,8 @@ const AllTasksSection = ({ user }) => {
   const [value, loading, error] = useCollection(initialdata);
   const [isFullOpacity, setisFullOpacity] = useState(false);
   const [selectValue, setselectValue] = useState("aa");
+    const { t, i18n } = useTranslation();
+
   if (loading) {
     return (
       <main className="load">
@@ -52,7 +55,10 @@ const AllTasksSection = ({ user }) => {
                );
              }}
            >
-             Newst First
+             {/* Newst First */}
+             {i18n.language === "ar" && "الأحدث أولا"}
+             {i18n.language === "en" && "Newst First"}
+             {i18n.language === "fr" && "Le plus récent en premier"}
            </button>
            <button
              style={{ opacity: isFullOpacity ? "0.3" : "1" }}
@@ -63,7 +69,10 @@ const AllTasksSection = ({ user }) => {
                );
              }}
            >
-             Oldest First
+             {/* Oldest First */}
+              {i18n.language === "ar" && " الأقدم أولا"}
+             {i18n.language === "en" && "Oldest First"}
+             {i18n.language === "fr" && "Le plus âgé en premier"}
            </button>
          </div> }
           <select style={{alignSelf:"flex-end"}}
@@ -82,9 +91,19 @@ const AllTasksSection = ({ user }) => {
         }
 
          }} id="browser">
-            <option value="aa">all tasks</option>
-            <option value="bb">completed</option>
-            <option value="cc">not completed</option>
+            <option value="aa">  {i18n.language === "ar" && " جميع المهام"}
+             {i18n.language === "en" && "all tasks"}
+             {i18n.language === "fr" && "toutes les tâches"}</option>
+            <option value="bb">
+                {i18n.language === "ar" && " المهام المكتملة"}
+             {i18n.language === "en" && "completed"}
+             {i18n.language === "fr" && "complété"}
+            </option>
+            <option value="cc">
+                {i18n.language === "ar" && " الغير مكتملة"}
+             {i18n.language === "en" && "not completed"}
+             {i18n.language === "fr" && "pas terminé"}
+            </option>
           </select>
         </section>
         <section className="all-task flex mtt">

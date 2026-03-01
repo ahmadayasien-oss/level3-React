@@ -12,6 +12,7 @@ import { useState } from "react";
 import { doc, setDoc } from "firebase/firestore";
 import HomeModel from "./HomeModel";
 import AllTasksSection from "./AllTasksSection";
+import { useTranslation } from "react-i18next";
 
 const Home = () => {
   // console.log(typeof(new Date().getTime()));
@@ -30,6 +31,7 @@ const Home = () => {
   const [taskTitle, settaskTitle] = useState("");
   const [showLoading, setshowLoading] = useState(false);
   const [showMessage, setshowMessage] = useState(false);
+  const {  i18n } = useTranslation();
 
   // function resetpasssword(eo) {
   //   eo.preventDefault();
@@ -111,12 +113,16 @@ const Home = () => {
            <AllTasksSection user={user}/>
             {/* add new task */}
             <section className="mt add-task-btn">
-              <button
+              <button dir="auto"
                 onClick={() => {
                   setshowModel(true);
                 }}
               >
-                Add New task <i className="fas fa-plus"></i>
+                
+                  {i18n.language === "ar" && " أضف مهمة جديدة"}
+             {i18n.language === "en" && "Add New task "}
+             {i18n.language === "fr" && "Le plus âgé en premier"}
+                <i className="fas fa-plus"></i>
               </button>
             </section>
             {showModel && (
