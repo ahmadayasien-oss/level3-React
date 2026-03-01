@@ -7,10 +7,12 @@ import { useAuthState } from 'react-firebase-hooks/auth';
 import { auth } from '../firebase/config';
 import {  signOut } from "firebase/auth";
 import { Link, NavLink } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 
 const Header = () => {
   const [user] = useAuthState(auth);
   const {theme, changeTheme} = useContext(DataContext);
+  const { t, i18n } = useTranslation();
 
   return (
     <div className="Myheader">
@@ -26,18 +28,27 @@ const Header = () => {
       }>{theme}</button>
     <ul className="flex">
       <li className='main-list lang'>
-        <p>language</p>
+        <p>{t(`lang`)}</p>
         <ul className='lang-box'>
-          <li dir='rtl'>
+          <li onClick={() => {
+            i18n.changeLanguage("ar")
+          }}
+           dir='rtl'>
             <p>العربية</p>
-           {false &&  <i className="fa-solid fa-check"></i>}
+           {i18n.language === "ar" &&  <i className="fa-solid fa-check"></i>}
 
           </li>
-          <li><p>English</p>
-          {true &&  <i className="fa-solid fa-check"></i>}
+          <li onClick={() => {
+            i18n.changeLanguage("en")
+          }}
+          ><p>English</p>
+          {i18n.language === "en" &&  <i className="fa-solid fa-check"></i>}
           </li>
-          <li><p>French</p>
-           {false &&  <i className="fa-solid fa-check"></i>}
+          <li  onClick={() => {
+            i18n.changeLanguage("fr")
+          }}
+          ><p>French</p>
+           {i18n.language === "fr" &&  <i className="fa-solid fa-check"></i>}
           </li>
         </ul>
       </li>
@@ -65,20 +76,21 @@ const Header = () => {
       
        }}>
         <NavLink className="main-link" to="/signin">
-          sign out
+          {/* sign out */}
+          {t(`signout`)}
         </NavLink>
         
       </li>}
 { user &&  <li className="main-list">
         <NavLink className="main-link" to="/About">
-          About
+         {t(`about`)}
         </NavLink>
        
       </li>}
       
       {user && <li className="main-list">
         <NavLink className="main-link" to="/profile">
-          Profile
+          {t(`account`)}
         </NavLink>
        
       </li>}
